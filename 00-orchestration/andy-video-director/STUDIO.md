@@ -1,56 +1,98 @@
-# Andy Digital Human Studio v0.1 · 本人数字分身
+# Andy Digital Human Studio · 本人数字分身本地流程
 
-**Status: offline preproduction and asset preflight. Not a functioning voice-cloning/avatar renderer.**
-本模块随 Andy Video Director 分发；不是新增已验证的独立 Skill，不增加 13 个本地 Skills 或 30 个引擎索引的数量。
+本模块随 Andy Video Director 分发。已支持本人素材预检、分镜、实测时间轴、竖屏合成、媒体质检和批处理。声音克隆和音频驱动口型待在获授权设备上接入及验收。当前渲染证据来自非个人合成夹具。
 
-## V0.1 用户需求
+## 开工前
 
-- 本人形象、本人授权声音克隆、9:16（1080×1920，30 fps 目标）。
-- 默认 30 秒，支持 15–60 秒目标。中文口播切段和视觉编排采用估计时间，真实语音生成后必须重新对齐。
-- 不联网、不安装依赖、不使用付费生成；任何生成后端需单独验证、授权。程序没有 API 调用、下载、上传或生成接口。
-- 私有素材仅保存在本地项目，绝不能提交到公开 GitHub；不要在共享日志中发布文案、授权素材或其路径。
-- 仅支持本人形象及本人声音。授权声明是用户填写的记录，不是身份识别或法律授权认证。公开发布需 AI 标识、平台规则审核及单独确认。
+从仓库根目录运行以下命令。Python 3.9+ 的标准库负责预检和计划。合成使用 PATH 上已有的 FFmpeg 和 FFprobe。本机能力检查会列出缺失项。
 
-## 快速开始（Python 3.9+，只使用标准库）
+~~~sh
+studio=00-orchestration/andy-video-director/studio.py
+project="$HOME/andy-digital-human-private"
+python3 "$studio" doctor
+python3 "$studio" init --project "$project"
+~~~
 
-从仓库根目录运行：
+把本人肖像及本人录制的声音放进仓库外的私有项目目录。默认文件名为 `assets/portrait.jpg` 和 `assets/voice.wav`。声音参考要求至少 5 秒、16 kHz、16-bit PCM WAV，支持单声道或双声道。在 `brief.json` 填写文案，只有本人确认相应权限后才设置四项 `consent`。保持 `network_allowed=false`、`budget_cents=0`。授权字段记录用户声明，身份和录音质量由本人确认。私有素材、文案和输出留在本机。
 
-    python3 00-orchestration/andy-video-director/director.py plan --request "用我本人的数字分身做30秒竖屏口播，克隆我的声音" --offline
-    python3 00-orchestration/andy-video-director/studio.py init --project "$HOME/andy-digital-human-private"
+~~~sh
+python3 "$studio" preflight --brief "$project/brief.json"
+python3 "$studio" plan --brief "$project/brief.json"
+~~~
 
-在本机私有目录放置本人肖像 JPEG/PNG 和本人录制的 WAV。默认文件名为 assets/portrait.jpg、assets/voice.wav；可修改 brief.json 中的相对路径。WAV 预检要求至少 5 秒、16 kHz、16-bit PCM，单声道或双声道；这只是初始输入规范，不保证任何模型能得到好声音。编辑 brief.json 中的 script，只有本人确认相应权限后才设置四项 consent 为 true。network_allowed 必须保持 false，budget_cents 必须为整数 0。
+`preflight` 检查授权、路径、图片文件头和声音参考结构。`plan` 的分镜时间为估算。最终字幕使用实际旁白的时间戳。
 
-    python3 00-orchestration/andy-video-director/studio.py preflight --brief "$HOME/andy-digital-human-private/brief.json"
-    python3 00-orchestration/andy-video-director/studio.py plan --brief "$HOME/andy-digital-human-private/brief.json"
+## 从已准备的素材生成候选片
 
-init 拒绝覆盖现有项目，并生成防误提交的 .gitignore（不是加密或权限隔离；仍须避免 git add -f）。建议在仓库之外建私有目录。
-preflight 检查授权、配置、相对路径/符号链接越界、JPEG/PNG 文件头、PCM 结构和本机二进制存在性；不证明图片可完整解码、人像身份、录音质量或口型效果。
-plan 输出分镜 JSON：每段估计不超过 12 秒，轮换主播全屏和可选真实证据小窗，字幕时间标记为 pending_measured_audio。安全区为内部保守设计值，不是任何平台官方保证。没有事实证据时不自动虚构画面。时间是估算，不能作为最终字幕时间戳。
-退出码 2 表示阻断或输入错误；退出码 0 表示初始化成功或输入预检通过，**绝不表示已生成视频**。即使输入通过，generation_ready=false、rendered=false，后端未实现。
+先用本人授权、已验证可离线运行的后端生成最终旁白，再用同一份旁白驱动本人画面口型。把本地导出的 `narration.wav`、`presenter.mp4` 和可用的授权证据片段放进项目。用播放器或现有编辑器记录字幕时间和切点。证据片段对应哪句文案，由编辑核对后写入剪辑清单。
 
-## 生产路线与验收门槛
+在项目内创建 `edit.json`。以下示例使用 10 秒旁白，第二个镜头从输出的 4 秒开始。时间单位为毫秒。
 
-| 阶段 | 目标 | 当前状态 |
+~~~json
+{
+  "narration": "assets/narration.wav",
+  "cuts": [
+    {"at_ms": 0, "source_ms": 0, "video": "assets/presenter.mp4"},
+    {"at_ms": 4000, "source_ms": 200, "video": "assets/evidence.mp4"}
+  ],
+  "captions": [
+    {"start_ms": 100, "end_ms": 3600, "text": "先看我在产品里的实际操作。"},
+    {"start_ms": 4100, "end_ms": 9600, "text": "这个界面展示刚才操作后的结果。"}
+  ]
+}
+~~~
+
+- 旁白使用 1–60 秒、至少 16 kHz 的 16-bit PCM WAV。视频输入可为 MP4 或 MOV。用连续的数字人画面制作多个镜头时，依次指定相应的 `source_ms`，让源画面跟随同一份旁白。
+- 第一个切点从 0 开始。后续切点换算到最近的 30 fps 帧，按顺序排列。每个素材须覆盖分配给它的帧数。
+- 字幕可留空档，时间不得重叠或超出旁白。保留原文和单个换行，使用 UTF-8。
+
+~~~sh
+python3 "$studio" timeline --brief "$project/brief.json" --edit edit.json
+python3 "$studio" render --brief "$project/brief.json" --edit edit.json --out preview-01
+~~~
+
+`preview-01` 中包含 `candidate.mp4`、`captions.srt`、`timeline.json` 和 `result.json`。视频规格为 1080×1920、30 fps、H.264/AAC，并含可切换的字幕轨。未满竖屏的镜头按比例缩放并补边。工具核对帧数、音视频起点和时长、字幕包时间，并完整解码音视频。通过后才交付候选目录。已存在的输出目录应使用新名字。`result.json` 的 `release_ready` 保持为 `false`，本人审核身份、音质、口型、字幕、安全区和 AI 标识后再决定发布。
+
+## 批处理
+
+在项目的共同父目录创建私有 `queue.json`。`brief` 相对清单目录，`edit` 相对对应的 brief 目录。`id` 是各项目中的新输出目录名，每个批次内唯一。
+
+~~~json
+{
+  "jobs": [
+    {"id": "preview-01", "brief": "episode-01/brief.json", "edit": "edit.json"},
+    {"id": "preview-02", "brief": "episode-02/brief.json", "edit": "edit.json"}
+  ]
+}
+~~~
+
+~~~sh
+python3 "$studio" batch --manifest "$HOME/andy-digital-human-private/queue.json"
+~~~
+
+批次按顺序执行，每项都经过独立预检与质检。某项失败时继续处理其余项目。退出码 2 表示有阻断或失败，逐项结果随 JSON 返回。成功目录保留，修复后可仅重跑失败项。
+
+## 免费资源预检与本人验收
+
+| 环节 | 可用证据 | 下一步 |
 |---|---|---|
-| P0 | 私有项目、授权、零费用预检、分镜 | 本模块实现；仅合成测试数据验证 |
-| P1 | 可替换的本人授权 TTS 与音频驱动口型引擎，优先评估本地执行 | 待实现；核验硬件、许可证、权重、音质、生成成本 |
-| P2 | 真实语音时间戳、字幕、真实证据卡、红色品牌包装、9:16 渲染 | 待实现；复用现有 Director / FFmpeg / 已获授权渲染器 |
-| P3 | 真实视频播放、音画同步检查、最多三轮择优迭代、输出 MP4/SRT/封面/工程/报告 | 待实现；通过人工审核后才公开 |
+| 竖屏剪辑、字幕和输出 | 现有 FFmpeg / FFprobe 可用。Mac arm64 上用 8.0.1 跑过合成夹具 | 在计划使用的设备运行 `doctor` |
+| 中文本人声音 | [OpenVoice V2](https://github.com/myshell-ai/OpenVoice#license) 上游标明支持中文、MIT 许可 | 核对已授权运行环境、具体权重和基础 TTS 的许可，实机验证 |
+| 音频驱动口型 | [MuseTalk](https://github.com/TMElyralab/MuseTalk#disclaimerlicense) 有 MIT 代码。官方路线推荐 CUDA，另列出依赖权重及 HDTF 商用核对条件 | 找到可在目标机离线运行且许可覆盖用途的后端，实机验证 |
 
-先做 10 秒代表性真实样片验证身份与口型，再制作 30 秒完整视频。不得将普通驱动视频的人像动画误称为音频驱动口型。未确认外部成本不得请求付费接口，未确认具体传输对象不得上传人脸、声音或文案。任何第三方代码/模型/媒体须独立核对授权。
+先在 Andy 认可的设备上验证一段 10 秒本人样片。按同一份实际旁白检查声音相似度、口型、画面边缘和字幕，再决定是否扩展到完整视频。工具预检与合成不会调用生成服务，也不会安装依赖或下载权重。
 
-## 研究参考（不引入第三方代码）
+## 本地测试
 
-- [Digital Human Koubo](https://github.com/andyhuo520/digital-human-koubo)：研究分段、包装与质检；MIT 只覆盖相应代码文档，人物素材及服务另有条款。
-- [SeeCut](https://github.com/YeJe-cpu/SeeCut)：仅参考质量评估理念，不复制其非商业许可证代码，不将该项目用于商业生产。
-- 本次不依赖 Renoise、HeyGen 或上述项目；未安装第三方软件。
+~~~sh
+python3 -m unittest discover -s 00-orchestration/andy-video-director -p 'test_studio*.py' -v
+python3 -m unittest discover -s 00-orchestration/andy-video-director/tests -v
+bash scripts/verify.sh
+~~~
 
-## Tests
+合成测试使用色块、静音 WAV 和测试字幕，产物用于媒体质检。缺少已有 FFmpeg 或 FFprobe 时，合成用例标记为跳过。项目采用 [MIT 许可](../../LICENSE)。
 
-    python3 -m unittest discover -s 00-orchestration/andy-video-director -p test_studio.py -v
-    python3 -m unittest discover -s 00-orchestration/andy-video-director/tests -v
-
-测试仅用临时合成文件，不含真实人脸或人声，不触发推理、联网或付费。
+AI 酋长 Andy / 星觉科技 · [GitHub](https://github.com/AIPMAndy) · [个人官网](https://metaver.vip/) · [服务官网](https://www.a6no1.cn/)
 
 ## 星觉品牌审片台 · Andy Editorial Desk
 
@@ -66,4 +108,4 @@ plan 输出分镜 JSON：每段估计不超过 12 秒，轮换主播全屏和可
 
     python3 -m unittest discover -s 00-orchestration/andy-video-director -p test_studio_review.py -v
 
-本模块只使用 Python 标准库，不触发生成、上传、付费或安装。真正渲染器和模型后端仍待授权与验证。
+审片页由 Python 标准库生成。视频合成和模型授权按上面的流程核验。

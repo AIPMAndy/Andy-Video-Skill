@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added — Andy Digital Human Studio local composition
+- Measured narration and subtitle timeline, local 1080×1920 composition, stream and decode QA, capabilities check and sequential batch jobs.
+- Voice cloning and audio-driven lip-sync are backend handoffs. Test media contains only non-personal fixtures.
+
 ### Added — Andy Digital Human Studio v0.1 (2026-12-05)
 - Private local brief, explicit self-image/self-voice consent, zero-budget offline preflight and estimated vertical storyboard.
 - Director routing for personal digital-human narration; existing recording requests and explicit engine overrides preserved.

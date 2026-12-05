@@ -106,10 +106,14 @@ def encode_cut(tools, source, start_ms, frames, target, label):
         raise ValueError(f"cut {label} has insufficient source frames at the selected offset")
 
 
-def output_directory(root, name):
+def validate_output_name(name):
     if not isinstance(name, str) or not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}", name):
         raise ValueError("output name must be 1–64 ASCII letters, digits, '_' or '-' and start alphanumeric")
-    target = root / name
+    return name
+
+
+def output_directory(root, name):
+    target = root / validate_output_name(name)
     if target.exists() or target.is_symlink():
         raise ValueError("output directory already exists")
     return target

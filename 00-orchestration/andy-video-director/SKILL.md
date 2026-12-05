@@ -42,9 +42,9 @@ Target result: verified brief → storyboard → actual rendered video → optio
 
 The machine-readable registry currently contains 30 source repositories or local Skill entries. A candidate in registry.json is NOT a completed adapter or a preinstalled dependency. Use routing order defined in director.py: existing recording → avatar → localization → generated shots → math → React → software promo → stock short → general explainer. When preferred tool cannot satisfy constraints, explain and choose fallback.
 
-## Andy Digital Human Studio (v0.1, offline preproduction)
+## Andy Digital Human Studio
 
-For personal digital-human narration / 数字人口播 / 数字分身, the Director routes to the internal [Studio module](./STUDIO.md) unless an explicit engine override or existing recording request takes precedence. Run `studio.py init --project PATH`, then `studio.py preflight --brief PATH` and `studio.py plan --brief PATH`. This workflow uses only Python's standard library; it does not install anything or call external services. Never fall back to a paid provider or upload biometric assets. Generation stays blocked even after input preflight passes. The 13-Skill / 30-registry count remains unchanged: this is a preproduction module, not a newly verified rendering engine.
+For personal digital-human narration, follow the [local Studio guide](./STUDIO.md). Run `studio.py doctor` and complete the private input preflight. Use `timeline` with measured narration and locally prepared clips before `render` or `batch`. Candidate media QA covers stream format, decode and caption timing. Ask for separate approval before using a voice clone or lip-sync backend. Keep personal media in the private project directory.
 
 ## New: evidence-first product-promo gate (V0.4)
 

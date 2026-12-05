@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Andy Digital Human Studio v0.1: private, offline planning and preflight only."""
+"""Andy Digital Human Studio: private planning and local video composition."""
 from __future__ import annotations
 
 import argparse
@@ -26,8 +26,8 @@ def template():
 
 def init(project: Path):
     project = project.expanduser()
-    project.mkdir(parents=True, exist_ok=False)
-    (project / "assets").mkdir()
+    project.mkdir(mode=0o700, parents=True, exist_ok=False)
+    (project / "assets").mkdir(mode=0o700)
     (project / ".gitignore").write_text("*\n!.gitignore\n", encoding="utf-8")
     (project / "brief.json").write_text(json.dumps(template(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"status": "initialized", "project": str(project), "generation_ready": False}
@@ -168,6 +168,8 @@ def main(argv=None):
         p = sub.add_parser(command)
         p.add_argument("--brief", type=Path, required=True)
     sub.add_parser("doctor", help="check installed local tool capabilities")
+    p = sub.add_parser("batch", help="compose local jobs from a private queue")
+    p.add_argument("--manifest", type=Path, required=True)
     for command, help_text in (
         ("timeline", "validate a local edit against measured narration"),
         ("render", "compose a private candidate from prepared local media"),
@@ -181,6 +183,9 @@ def main(argv=None):
     try:
         if args.command == "init":
             result = init(args.project)
+        elif args.command == "batch":
+            from studio_batch import batch
+            result = batch(args.manifest)
         elif args.command == "doctor":
             from studio_render import doctor
             result = doctor()
@@ -194,7 +199,7 @@ def main(argv=None):
             brief = load(args.brief)
             result = (preflight if args.command == "preflight" else plan)(brief, args.brief.resolve().parent)
         print(json.dumps(result, ensure_ascii=False, indent=2))
-        return 2 if result["status"] == "blocked" else 0
+        return 2 if result["status"] in ("blocked", "batch-partial") else 0
     except (ValueError, OSError, RuntimeError) as exc:
         detail = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
         print(json.dumps({"status": "error", "error": detail, "generation_ready": False},

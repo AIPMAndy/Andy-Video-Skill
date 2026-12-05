@@ -273,6 +273,8 @@ MIT —— 见 [LICENSE](./LICENSE)。
 
 </div>
 
-## Andy Digital Human Studio（v0.1）
+## Andy Digital Human Studio
 
-[本人数字分身：离线分镜及免费预检](./00-orchestration/andy-video-director/STUDIO.md)。集成于 Andy Video Director，默认 9:16 和本人授权克隆声音，素材留在本地，不触发付费调用。尚未接通声音克隆、口型生成或真实视频渲染后端。
+[本人数字分身本地流程](./00-orchestration/andy-video-director/STUDIO.md)覆盖素材预检、实测字幕时间轴、9:16 自动剪辑合成、媒体质检和批处理。合成使用现有 FFmpeg 和 FFprobe，已用非个人合成素材验证。声音克隆和口型生成仍需单独授权及验证本地后端。
+
+AI 酋长 Andy / 星觉科技 · [GitHub](https://github.com/AIPMAndy) · [个人官网](https://metaver.vip/) · [服务官网](https://www.a6no1.cn/)

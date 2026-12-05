@@ -77,9 +77,11 @@ If you've tried to make videos with Claude Code, you already know the pain:
 
 > **V0.3 (Nov 2, 2026):** [8 new verified upstream engine candidates](./00-orchestration/andy-video-director/INTEGRATIONS-V0.3.md) — CosyVoice, Motion, Anime.js, Blender MCP, librosa, Lottie Web, postprocessing and Three.js. Now **30 registry sources**, **13 existing local Skills**. Multi-stage planning is supported; new external runtimes are **not installed or render-verified**.
 
-## Andy Digital Human Studio (v0.1)
+## Andy Digital Human Studio
 
-[Personal-avatar offline preflight and storyboard](./00-orchestration/andy-video-director/STUDIO.md): 9:16, authorized self-voice target, private local assets and zero external cost. Built into Video Director; no generation backend or MP4 has been verified. The existing 13 Skills and 30-engine registry counts are unchanged.
+The [local Studio workflow](./00-orchestration/andy-video-director/STUDIO.md) checks private inputs, edits prepared clips to measured narration and composes 9:16 MP4 candidates with captions and media QA. It supports sequential batch jobs with existing FFmpeg and FFprobe. Voice cloning and lip-sync generation require a separately approved local backend. The implementation has been tested with synthetic media.
+
+AI 酋长 Andy / 星觉科技 · [GitHub](https://github.com/AIPMAndy) · [Personal site](https://metaver.vip/) · [Services](https://www.a6no1.cn/)
 
 ## New: evidence-first product launch videos (V0.4)
 
