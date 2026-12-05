@@ -27,6 +27,22 @@ class DirectorTests(unittest.TestCase):
         self.assertEqual(director.route("把两小时录屏剪成10条短视频")["selected"],
                          "andy-screencast-to-viral")
 
+    def test_personal_avatar_studio_is_offline_planning_only(self):
+        result = director.route("用我本人的数字分身做30秒竖屏口播，克隆我的声音", offline=True)
+        self.assertEqual(result["selected"], "andy-digital-human-studio")
+        self.assertFalse(result["generation_ready"])
+        self.assertFalse(result["rendered"])
+        self.assertFalse(result["needs_gpu"])
+        self.assertTrue(result["entrypoint"].endswith("STUDIO.md"))
+        self.assertEqual(result["fallbacks"], [])
+        self.assertEqual(result["candidate_registry_count"], 30)
+        self.assertIn("blocked", result["status"])
+
+    def test_avatar_routing_preserves_explicit_override_and_recording(self):
+        self.assertEqual(director.route("照片说话")["selected"], "liveportrait")
+        self.assertEqual(director.route("数字人口播", prefer="sadtalker")["selected"], "sadtalker")
+        self.assertEqual(director.route("把数字人口播录屏剪成短视频")["selected"], "andy-screencast-to-viral")
+
     def test_math(self):
         self.assertEqual(director.route("做数学公式推导 Manim 动画")["selected"],
                          "andy-manim-video")
