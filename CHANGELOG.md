@@ -5,6 +5,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added — Andy Digital Human Studio v0.1 (2026-12-05)
+- Private local brief, explicit self-image/self-voice consent, zero-budget offline preflight and estimated vertical storyboard.
+- Director routing for personal digital-human narration; existing recording requests and explicit engine overrides preserved.
+- Eleven offline unit tests with synthetic inputs; generation and rendering remain blocked. No third-party dependencies installed.
+
+
 ### Added — 2026-11-10 (V0.4 proposal)
 - Evidence-first product promo planning: deterministic 15-second real-UI shot sequence, clear CTA, machine-readable storyboard and protected handoff notes.
 - Asset and audio readiness audit (safe relative paths, public demo-data flag, claim references, single-device continuity and measured narration duration).
