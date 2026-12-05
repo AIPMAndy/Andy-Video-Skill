@@ -4,6 +4,10 @@ One natural-language video request → route to the right upstream Skill, choose
 
 This is an **Agent Skill with an executable deterministic planner**, not a turnkey hosted model. It keeps the 13 bundled Andy Skills intact and contains a registry of 30 video-related source candidates. Installed upstream Skills currently supported by the installer: **BB-Video**, **MoneyPrinterTurbo**, **Remotion Agent Skills**. Compute-heavy model repositories are cataloged routing targets only until independently set up.
 
+## Andy Digital Human Studio (v0.1)
+
+Personal avatar, authorized self-voice cloning target, 9:16. [Offline planning and preflight guide](./STUDIO.md) — private inputs, consent, zero-cost policy, estimated storyboard. No new dependencies, external calls, generated voice, avatar, or rendered MP4. The new module is integrated into routing, not a separate verified rendering Skill.
+
 ## Product promo: real UI → 15-second preview → measurable QA (V0.4)
 
 Use the [evidence-first product video guide](./PRODUCT-PROMO.md) when making a launch or feature video for a real product. It turns a source-backed product brief into a 3-shot, 15-second plan (complete UI → real click → real result), includes an audio-duration and asset audit, and records handoff notes. It does **not** generate an MP4. Render with an installed upstream engine only after the audit passes.
