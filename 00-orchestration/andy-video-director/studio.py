@@ -167,10 +167,16 @@ def main(argv=None):
     for command in ("preflight", "plan"):
         p = sub.add_parser(command)
         p.add_argument("--brief", type=Path, required=True)
+    p = sub.add_parser("timeline", help="validate a local edit against measured narration")
+    p.add_argument("--brief", type=Path, required=True)
+    p.add_argument("--edit", type=Path, required=True, help="edit JSON relative to the brief directory")
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
             result = init(args.project)
+        elif args.command == "timeline":
+            from studio_edit import timeline
+            result = timeline(args.brief, args.edit)
         else:
             brief = load(args.brief)
             result = (preflight if args.command == "preflight" else plan)(brief, args.brief.resolve().parent)
