@@ -71,6 +71,30 @@ def availability(e: dict) -> str:
 
 def route(request: str, gpu: bool = False, prefer: str | None = None, offline: bool = False) -> dict:
     tags = detect(request)
+    studio_intent = bool(re.search(
+        r"andy digital human studio|andy-digital-human-studio|数字分身|数字人口播|数字人.{0,24}(口播|克隆|本人|分身)|本人.{0,24}数字人|digital human.{0,24}(talk|voice|clone)",
+        request, re.IGNORECASE))
+    if not prefer and not tags["recording"] and studio_intent:
+        return {
+            "request": request, "pipeline_version": "0.3.0",
+            "candidate_registry_count": len(ENGINES), "studio_version": "0.1.0",
+            "selected": "andy-digital-human-studio", "selected_repo": "AIPMAndy/Andy-Video-Skill",
+            "selected_kind": "builtin-module", "entrypoint": str(ROOT / "STUDIO.md"),
+            "status": "planning-only; generation blocked",
+            "reason": "Personal-avatar workflow requires explicit consent and private zero-cost preflight before selecting a verified generation backend.",
+            "needs_gpu": False, "offline_requested": offline,
+            "generation_ready": False, "rendered": False,
+            "stages": [
+                {"stage": "brief", "operator": "studio.py init", "action": "Create private local project and obtain explicit self-image and self-voice consent.", "status": "planned"},
+                {"stage": "preflight", "operator": "studio.py preflight", "action": "Check inputs, local boundaries and zero-cost policy without installing or uploading.", "status": "planned"},
+                {"stage": "storyboard", "operator": "studio.py plan", "action": "Generate 9:16 estimated shot plan; retime with actual audio later.", "status": "planned"},
+                {"stage": "generation", "operator": "unconfigured", "action": "Stop: validate and authorize voice and audio-driven avatar backends in a later phase.", "status": "blocked"},
+                {"stage": "quality", "operator": "agent + ffprobe", "action": "Real MP4 and human review are pending; do not claim rendered.", "status": "pending"},
+            ],
+            "fallbacks": [], "product_promo": None,
+            "execution": "Read STUDIO.md; run studio.py init/preflight/plan only. No external engine execution.",
+            "gate": "No installation, uploads, network requests or paid calls in v0.1. GPU needs of future backends are unknown."
+        }
     if prefer:
         if prefer not in ENGINES:
             raise ValueError("Unknown engine: " + prefer)
