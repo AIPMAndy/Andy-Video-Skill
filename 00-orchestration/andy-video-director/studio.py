@@ -167,6 +167,7 @@ def main(argv=None):
     for command in ("preflight", "plan"):
         p = sub.add_parser(command)
         p.add_argument("--brief", type=Path, required=True)
+    sub.add_parser("doctor", help="check installed local tool capabilities")
     for command, help_text in (
         ("timeline", "validate a local edit against measured narration"),
         ("render", "compose a private candidate from prepared local media"),
@@ -180,6 +181,9 @@ def main(argv=None):
     try:
         if args.command == "init":
             result = init(args.project)
+        elif args.command == "doctor":
+            from studio_render import doctor
+            result = doctor()
         elif args.command == "timeline":
             from studio_edit import timeline
             result = timeline(args.brief, args.edit)
@@ -192,7 +196,9 @@ def main(argv=None):
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 2 if result["status"] == "blocked" else 0
     except (ValueError, OSError, RuntimeError) as exc:
-        print(json.dumps({"status": "error", "error": type(exc).__name__, "generation_ready": False}), file=sys.stderr)
+        detail = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
+        print(json.dumps({"status": "error", "error": detail, "generation_ready": False},
+                         ensure_ascii=False), file=sys.stderr)
         return 2
 
 

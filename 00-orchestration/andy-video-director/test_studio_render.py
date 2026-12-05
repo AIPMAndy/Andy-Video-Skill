@@ -29,6 +29,28 @@ class RenderPathTests(unittest.TestCase):
                     studio_render.output_directory(root, name)
 
 
+class LocalToolTests(unittest.TestCase):
+    def test_absent_tools_do_not_start_processes(self):
+        with patch.object(studio_render.shutil, "which", return_value=None):
+            with patch.object(studio_render, "tool_result") as run:
+                report = studio_render.doctor()
+        self.assertEqual(report["status"], "blocked")
+        self.assertEqual(len(report["blockers"]), 2)
+        run.assert_not_called()
+
+    def test_version_is_not_enough_without_required_encoder(self):
+        replies = [
+            "ffmpeg version fixture", "ffprobe version fixture", "libx264 aac",
+            "force_divisible_by reset_sar", "-enable_drefs",
+        ]
+        with patch.object(studio_render.shutil, "which", side_effect=lambda name: name):
+            with patch.object(studio_render, "tool_result", side_effect=replies):
+                report = studio_render.doctor()
+        self.assertEqual(report["blockers"], ["FFmpeg lacks mov_text"])
+        self.assertFalse(report["local_composition_ready"])
+        self.assertFalse(report["generation_ready"])
+
+
 class CandidateVerificationTests(unittest.TestCase):
     def test_caption_gaps_have_no_visible_packet(self):
         packets = [

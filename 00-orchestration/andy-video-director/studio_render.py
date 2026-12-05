@@ -4,6 +4,7 @@ from __future__ import annotations
 from fractions import Fraction
 import json
 from pathlib import Path
+import platform
 import re
 import shutil
 import subprocess
@@ -40,6 +41,43 @@ def tool_result(argv, step, *, cwd=None, timeout=120):
         raise ValueError(f"{step} timed out") from None
     except (OSError, subprocess.CalledProcessError):
         raise ValueError(f"{step} failed") from None
+
+
+def doctor():
+    """Inspect installed encoders and options without reading project files."""
+    paths = {name: shutil.which(name) for name in ("ffmpeg", "ffprobe")}
+    versions = {}
+    blockers = []
+    for name, path in paths.items():
+        if path is None:
+            blockers.append(f"{name} is missing from PATH")
+            continue
+        try:
+            versions[name] = tool_result([path, "-version"], name + " version", timeout=10).splitlines()[0]
+        except (ValueError, IndexError):
+            blockers.append(f"{name} did not report a usable version")
+    if "ffmpeg" in versions:
+        checks = (
+            (["-encoders"], ("libx264", "aac", "mov_text")),
+            (["-h", "filter=scale"], ("force_divisible_by", "reset_sar")),
+            (["-h", "demuxer=mov"], ("enable_drefs",)),
+        )
+        for args, required in checks:
+            try:
+                info = tool_result([paths["ffmpeg"], "-hide_banner", *args], "FFmpeg capability probe", timeout=10)
+            except ValueError as exc:
+                blockers.append(str(exc))
+                continue
+            available = set(re.findall(r"\b\w+\b", info))
+            blockers.extend(f"FFmpeg lacks {option}" for option in required if option not in available)
+    return {
+        "status": "tools-ready" if not blockers else "blocked",
+        "platform": platform.system(), "architecture": platform.machine(),
+        "versions": versions, "blockers": blockers, "local_composition_ready": not blockers,
+        "voice_clone_backend": "not-configured-by-studio",
+        "lip_sync_backend": "not-configured-by-studio",
+        "generation_ready": False, "rendered": False, "network_requests": 0, "paid_calls": 0,
+    }
 
 
 def ffmpeg(path, args, step, *, cwd=None):
