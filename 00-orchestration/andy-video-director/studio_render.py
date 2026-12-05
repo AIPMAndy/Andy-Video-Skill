@@ -1,6 +1,7 @@
 """Compose a private vertical candidate from prepared local media."""
 from __future__ import annotations
 
+from fractions import Fraction
 import json
 from pathlib import Path
 import re
@@ -95,12 +96,13 @@ def publish(output, files):
 
 
 def compose(tools, root, edit, stage):
-    filenames = []
+    manifest = []
     for index, cut in enumerate(edit["cuts"], 1):
         filename = f"cut-{index:04d}.mp4"
         encode_cut(tools, root / cut["video"], cut["source_ms"], cut["frames"], stage / filename, index)
-        filenames.append(filename)
-    (stage / "cuts.txt").write_text("".join(f"file {name}\n" for name in filenames), encoding="ascii")
+        # Use frame durations, avoiding accumulated millisecond rounding in the MP4 containers.
+        manifest.append(f"file {filename}\nduration {cut['frames'] / FPS:.6f}\n")
+    (stage / "cuts.txt").write_text("".join(manifest), encoding="ascii")
     captions = stage / "captions.srt"
     captions.write_text(srt(edit["captions"]), encoding="utf-8")
     video = stage / "candidate.mp4"
@@ -116,6 +118,75 @@ def compose(tools, root, edit, stage):
     return video, captions
 
 
+def verify_streams(streams, edit):
+    kinds = [stream.get("codec_type") for stream in streams]
+    if kinds != ["video", "audio", "subtitle"]:
+        raise ValueError("candidate must contain one video, audio and subtitle stream")
+    video, audio, captions = streams
+    if [stream.get("codec_name") for stream in streams] != ["h264", "aac", "mov_text"]:
+        raise ValueError("candidate codecs must be H.264, AAC and mov_text")
+    try:
+        frame_count = int(video["nb_frames"])
+        rate = Fraction(video["avg_frame_rate"])
+        video_seconds = Fraction(video["duration"])
+        audio_seconds = Fraction(audio["duration"])
+        starts = [Fraction(stream["start_time"]) for stream in (video, audio)]
+    except (KeyError, ValueError, TypeError, ZeroDivisionError):
+        raise ValueError("candidate lacks readable timing metadata") from None
+    if (
+        (video.get("width"), video.get("height")) != (WIDTH, HEIGHT)
+        or video.get("sample_aspect_ratio") != "1:1" or video.get("pix_fmt") != "yuv420p"
+        or rate != FPS or frame_count != edit["frames"]
+    ):
+        raise ValueError("candidate video geometry, frame count or frame rate does not match the timeline")
+    if (
+        any(abs(start) > Fraction(1, 1000) for start in starts)
+        or abs(video_seconds - Fraction(frame_count, FPS)) > Fraction(1, 1000)
+        or abs(audio_seconds - Fraction(edit["duration_ms"], 1000)) > Fraction(25, 1000)
+    ):
+        raise ValueError("candidate audio or video duration does not match the timeline")
+    return captions["index"]
+
+
+def verify_caption_packets(packets, cues):
+    # MOV stores gaps as empty two-byte subtitle packets.
+    try:
+        visible = [packet for packet in packets if int(packet["size"]) > 2]
+        bounds = [
+            (Fraction(packet["pts_time"]), Fraction(packet["pts_time"]) + Fraction(packet["duration_time"]))
+            for packet in visible
+        ]
+    except (KeyError, ValueError, TypeError, ZeroDivisionError):
+        raise ValueError("candidate subtitles lack readable packet timing") from None
+    if len(bounds) != len(cues):
+        raise ValueError("candidate subtitle count does not match the timeline")
+    for (start, end), cue in zip(bounds, cues):
+        if (
+            abs(start - Fraction(cue["start_ms"], 1000)) > Fraction(1, 1000)
+            or abs(end - Fraction(cue["end_ms"], 1000)) > Fraction(1, 1000)
+        ):
+            raise ValueError("candidate subtitle timing does not match the timeline")
+
+
+def verify_candidate(tools, video, edit):
+    stream_index = verify_streams(probe(tools["ffprobe"], video).get("streams", []), edit)
+    packets = tool_result([
+        tools["ffprobe"], "-v", "error", *MOV_INPUT, "-select_streams", str(stream_index),
+        "-show_packets", "-show_entries", "packet=pts_time,duration_time,size",
+        "-of", "json", str(video),
+    ], "embedded subtitle inspection")
+    verify_caption_packets(json.loads(packets).get("packets", []), edit["captions"])
+    ffmpeg(tools["ffmpeg"], [
+        "-err_detect", "explode", *MOV_INPUT, "-i", str(video),
+        "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-",
+    ], "full video and audio decode")
+    return {
+        "status": "passed", "width": WIDTH, "height": HEIGHT, "fps": FPS,
+        "frames": edit["frames"], "narration_ms": edit["duration_ms"],
+        "subtitle_cues": len(edit["captions"]), "audio_video_decoded": True,
+    }
+
+
 def render(brief_path: Path, edit_path: Path, name: str):
     edit = timeline(brief_path, edit_path)
     if edit["status"] == "blocked":
@@ -126,12 +197,16 @@ def render(brief_path: Path, edit_path: Path, name: str):
     with tempfile.TemporaryDirectory(prefix=".studio-", dir=root) as working:
         stage = Path(working)
         video, captions = compose(tools, root, edit, stage)
+        qa = verify_candidate(tools, video, edit)
+        report = {
+            "status": "candidate-rendered", "rendered": True, "generation_ready": False,
+            "release_ready": False, "identity_voice_lip_sync": "manual-review-required",
+            "output": name, "files": ["candidate.mp4", "captions.srt", "timeline.json", "result.json"],
+            "qa": qa, "network_requests": 0, "paid_calls": 0,
+        }
         timeline_file = stage / "timeline.json"
         timeline_file.write_text(json.dumps(edit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        publish(output, (video, captions, timeline_file))
-    return {
-        "status": "candidate-rendered", "rendered": True, "generation_ready": False,
-        "release_ready": False, "identity_voice_lip_sync": "manual-review-required",
-        "output": name, "files": ["candidate.mp4", "captions.srt", "timeline.json"],
-        "network_requests": 0, "paid_calls": 0,
-    }
+        result_file = stage / "result.json"
+        result_file.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        publish(output, (video, captions, timeline_file, result_file))
+    return report
