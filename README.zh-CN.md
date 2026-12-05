@@ -272,3 +272,7 @@ MIT —— 见 [LICENSE](./LICENSE)。
 **如果这仓库帮你省下了重写一条视频管线的力气，给个 ⭐ 吧。**
 
 </div>
+
+## Andy Digital Human Studio（v0.1）
+
+[本人数字分身：离线分镜及免费预检](./00-orchestration/andy-video-director/STUDIO.md)。集成于 Andy Video Director，默认 9:16 和本人授权克隆声音，素材留在本地，不触发付费调用。尚未接通声音克隆、口型生成或真实视频渲染后端。
