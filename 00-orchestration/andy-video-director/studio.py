@@ -167,9 +167,15 @@ def main(argv=None):
     for command in ("preflight", "plan"):
         p = sub.add_parser(command)
         p.add_argument("--brief", type=Path, required=True)
-    p = sub.add_parser("timeline", help="validate a local edit against measured narration")
-    p.add_argument("--brief", type=Path, required=True)
-    p.add_argument("--edit", type=Path, required=True, help="edit JSON relative to the brief directory")
+    for command, help_text in (
+        ("timeline", "validate a local edit against measured narration"),
+        ("render", "compose a private candidate from prepared local media"),
+    ):
+        p = sub.add_parser(command, help=help_text)
+        p.add_argument("--brief", type=Path, required=True)
+        p.add_argument("--edit", type=Path, required=True, help="edit JSON relative to the brief directory")
+        if command == "render":
+            p.add_argument("--out", required=True, help="new directory name under the private project")
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
@@ -177,6 +183,9 @@ def main(argv=None):
         elif args.command == "timeline":
             from studio_edit import timeline
             result = timeline(args.brief, args.edit)
+        elif args.command == "render":
+            from studio_render import render
+            result = render(args.brief, args.edit, args.out)
         else:
             brief = load(args.brief)
             result = (preflight if args.command == "preflight" else plan)(brief, args.brief.resolve().parent)
