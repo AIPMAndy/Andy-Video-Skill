@@ -51,3 +51,19 @@ plan 输出分镜 JSON：每段估计不超过 12 秒，轮换主播全屏和可
     python3 -m unittest discover -s 00-orchestration/andy-video-director/tests -v
 
 测试仅用临时合成文件，不含真实人脸或人声，不触发推理、联网或付费。
+
+## 星觉品牌审片台 · Andy Editorial Desk
+
+品牌原则：红色强调、黑白灰底、苹果式留白、内容优先；以「正确的非共识」为选题起点，按钩子 → 真实证据 → 核心机制 → 行动入口组织，角色由编辑人工确认。视频中优先使用本人真实案例、真实界面、可追溯来源；禁止伪造证据、夸张收益和无意义特效。行动入口自然连接相关开源项目或服务；官网 metaver.vip、GitHub AIPMAndy、微信 AIPMAndy 为品牌默认信息。人脸、声音不写进公开仓库。
+
+从已初始化的私有目录导出离线审片页：
+
+    python3 00-orchestration/andy-video-director/studio_review.py --brief "$HOME/andy-digital-human-private/brief.json"
+
+生成同目录 review.html；直接在浏览器打开，无需网络、浏览器插件或外部资源。即使输入未通过，也可查看阻断原因与有效文案的分镜；退出码仍为 2。文件已存在时拒绝覆盖；人工移走旧版后可重新导出。页面不嵌入人脸或声音，但含私人文案，仍不得公开提交。
+
+可在 brief.json 中额外填写 editorial 对象，按字符串镜头 ID 记录 role（钩子/真实证据/核心机制/行动入口）、headline、source。source 仅为备注，必须人工核验；角色只是编辑建议，时间为估算，版式预览不是数字人成片。页面上的人工审核复选框不持久化，不代表许可或质量证明。
+
+    python3 -m unittest discover -s 00-orchestration/andy-video-director -p test_studio_review.py -v
+
+本模块只使用 Python 标准库，不触发生成、上传、付费或安装。真正渲染器和模型后端仍待授权与验证。
