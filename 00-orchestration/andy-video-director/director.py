@@ -27,6 +27,7 @@ STYLES = {
     "storybook", "tapestry", "parable",
 }
 WORDS = {
+    "cinematic": r"电影感|电影级宣传|品牌形象片|匹配剪辑|视觉锚点|混合制片|match.cut|cinematic montage|cinematic brand film|zaht3/china",
     "recording": r"录屏|直播回放|长视频|视频切片|切条|剪辑现有|screencast|recording|repurpose",
     "avatar": r"数字人|口型|对口型|照片说话|lip.sync|talking.head|liveportrait|sadtalker",
     "generative": r"文生视频|图生视频|图片生成视频|电影级镜头|生成写实镜头|text.to.video|image.to.video|cinematic footage",
@@ -120,6 +121,13 @@ def route(request: str, gpu: bool = False, prefer: str | None = None, offline: b
         ]
     if tags["recording"] or tags["localize"] or tags["captions_only"]:
         steps.insert(1, {"stage": "transcript", "operator": "whisperx", "action": "When source speech exists, transcribe and align word timestamps.", "status": availability(ENGINES["whisperx"])})
+    cinematic = tags["cinematic"] and not (tags["recording"] or tags["avatar"] or tags["localize"])
+    if cinematic:
+        steps[1:1] = [
+            {"stage": "cinematic-reference", "operator": "agent + human", "action": "Measure authorized reference; choose a configurable visual motif and inexpensive original candidates.", "status": "planned"},
+            {"stage": "cinematic-quote", "operator": "agent + human", "action": "Select cheapest adequate per-shot technique and record exact worst-case quote; obtain explicit paid approval before generation.", "status": "planned"},
+        ]
+        steps.append({"stage": "cinematic-audit", "operator": "cinematic-audit + human", "action": "Inspect real frame measurements, matched boundaries, cadence, asset rights and quote; repair and remeasure. Read CINEMATIC-WORKFLOW.md.", "status": "planned"})
     if tags["beat"]:
         steps.insert(-1, {"stage": "beat-analysis", "operator": "librosa", "action": "Analyze authorized user-supplied music before editing; actual timestamps require execution.", "status": availability(ENGINES["librosa"])})
     if tags["motion_graphics"]:
@@ -169,6 +177,7 @@ def route(request: str, gpu: bool = False, prefer: str | None = None, offline: b
         "selected_kind": e["kind"], "status": availability(e), "reason": reason,
         "needs_gpu": e["hardware"] == "gpu", "offline_requested": offline,
         "stages": steps, "fallbacks": fallbacks,
+        "cinematic": ({"guide": "CINEMATIC-WORKFLOW.md", "command": "cinematic-audit", "rendered": False} if cinematic else None),
         "product_promo": ({
             "preview_seconds": 15, "shot_chain": ["device", "interaction", "result"],
             "brief_example": "00-orchestration/andy-video-director/examples/product-launch-brief.json",
@@ -344,6 +353,9 @@ def main(argv=None) -> int:
     paudit = sub.add_parser("promo-audit", help="Validate real UI files and audio timing before render")
     paudit.add_argument("--plan", type=Path, required=True)
     paudit.add_argument("--assets-root", type=Path, required=True)
+    ca = sub.add_parser("cinematic-audit", help="Check cinematic manifest records; does not render or inspect pixels")
+    ca.add_argument("--manifest", type=Path, required=True)
+    ca.add_argument("--assets-root", type=Path, required=True)
     b = sub.add_parser("bootstrap", help="Pin and install a reviewed upstream Agent Skill")
     b.add_argument("engine", choices=sorted(x["id"] for x in REGISTRY["engines"] if x["kind"] in ("agent-skill", "agent-skill-pack")))
     b.add_argument("--dest", type=Path, default=Path.home() / ".claude" / "skills")
@@ -367,11 +379,16 @@ def main(argv=None) -> int:
             from promo_workflow import init as promo_init, audit as promo_audit
             answer = (promo_init(args.brief, args.out) if args.command == "promo-init"
                       else promo_audit(args.plan, args.assets_root))
+        elif args.command == "cinematic-audit":
+            from cinematic_workflow import audit
+            answer = audit(json.loads(args.manifest.read_text(encoding="utf-8")), args.assets_root)
         elif args.command == "bootstrap":
             answer = bootstrap(args.engine, args.dest, args.execute, args.force)
         else:
             answer = scaffold(args.request, args.project, args.style, args.execute, args.gpu)
         print(json.dumps(answer, ensure_ascii=False, indent=2))
+        if args.command == "cinematic-audit" and answer["status"] != "manifest-check-passed":
+            return 2
         if args.command == "promo-audit" and answer["status"] != "ready-for-render":
             return 2
         return 0

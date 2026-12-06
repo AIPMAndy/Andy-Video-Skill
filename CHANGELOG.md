@@ -5,6 +5,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added — 2026-12-07 (V0.5 cinematic workflow)
+- Research and attribution for zahT3/china, with mixed-license boundaries and pinned source links.
+- Director cinematic intent stages, original standard-library manifest audit, editable example and unit tests. Checks supplied measurements, frame continuity, rights records and worst-case quotes; no automatic paid generation or rendered-video claim.
+
+
 ### Added — 2026-11-10 (V0.4 proposal)
 - Evidence-first product promo planning: deterministic 15-second real-UI shot sequence, clear CTA, machine-readable storyboard and protected handoff notes.
 - Asset and audio readiness audit (safe relative paths, public demo-data flag, claim references, single-device continuity and measured narration duration).
