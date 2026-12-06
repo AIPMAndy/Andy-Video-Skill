@@ -77,6 +77,10 @@ If you've tried to make videos with Claude Code, you already know the pain:
 
 > **V0.3 (Nov 2, 2026):** [8 new verified upstream engine candidates](./00-orchestration/andy-video-director/INTEGRATIONS-V0.3.md) — CosyVoice, Motion, Anime.js, Blender MCP, librosa, Lottie Web, postprocessing and Three.js. Now **30 registry sources**, **13 existing local Skills**. Multi-stage planning is supported; new external runtimes are **not installed or render-verified**.
 
+## New: cinematic hybrid production (V0.5)
+
+[Film production playbook](./00-orchestration/andy-video-director/CINEMATIC-WORKFLOW.md) · [editable audit manifest](./00-orchestration/andy-video-director/examples/cinematic-manifest.json). Inspired by zahT3's 《China》 workflow: original assets, measurable match cuts, hybrid per-shot techniques, cadence screening and explicit quote approval. This is a Director workflow, not a newly installed renderer.
+
 ## New: evidence-first product launch videos (V0.4)
 
 **Make viewers understand the real product—not another rotating-phone template.** The Video Director now includes a 15-second launch workflow with a **complete real UI → actual click → verified result** shot sequence, voice-timing checks, privacy/claim gates, and a persistent review handoff.

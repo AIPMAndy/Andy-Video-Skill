@@ -1,0 +1,49 @@
+{
+  "version": "preview-v1",
+  "reference_provenance": "Replace with authorized reference and measured design rule",
+  "fps": 24,
+  "total_frames": 96,
+  "aspect": "9:16",
+  "anchor_target": 0.5,
+  "anchor_tolerance": 0.02,
+  "cut_gap_tolerance": 0.03,
+  "shots": [
+    {
+      "id": "s01",
+      "start_frame": 0,
+      "end_frame": 48,
+      "kind": "code",
+      "asset": "replace/shot01.mp4",
+      "evidence": "replace/shot01-measurement.json",
+      "source": "Replace with original source",
+      "license": "Replace with verified rights",
+      "rights_confirmed": false,
+      "human_selected": false,
+      "anchor_y": null,
+      "match_next": true,
+      "exit_line": null
+    },
+    {
+      "id": "s02",
+      "start_frame": 48,
+      "end_frame": 96,
+      "kind": "still",
+      "asset": "replace/shot02.png",
+      "evidence": "replace/shot02-measurement.json",
+      "source": "Replace with original source",
+      "license": "Replace with verified rights",
+      "rights_confirmed": false,
+      "human_selected": false,
+      "anchor_y": null,
+      "match_next": false,
+      "entry_line": null
+    }
+  ],
+  "quote": {
+    "id": "preview-zero",
+    "currency": "CNY",
+    "lines": [],
+    "worst_case_minor": 0,
+    "approval": null
+  }
+}

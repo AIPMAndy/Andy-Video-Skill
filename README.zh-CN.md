@@ -53,6 +53,10 @@
 
 > **V0.3（2026-11-02）：** [新增 8 个开源工具与组合调度说明](./00-orchestration/andy-video-director/INTEGRATIONS-V0.3.md)。CosyVoice、Motion、Anime.js、Blender MCP、librosa、Lottie Web、postprocessing、Three.js 已进入智能调度目录。现有 **13 个本地 Skill** 不变，候选索引增至 **30 项**。新增工具目前是**规划与调度候选**，尚未完成真实安装与出片验证。
 
+## 新增：电影感混合制片工作流（V0.5）
+
+[电影感制片指南](./00-orchestration/andy-video-director/CINEMATIC-WORKFLOW.md) · [可编辑验收清单](./00-orchestration/andy-video-director/examples/cinematic-manifest.json)。研究 zahT3 的《China》，加入视觉锚点、匹配剪辑、低成本混合镜头、卡顿检查、素材授权及最坏情况报价。现有引擎和真实产品证据规则不变；不声称已经渲染成片。
+
 ## 新增：商业级产品宣传片制作流程（V0.4）
 
 **产品宣传片最重要的不是特效，而是让陌生人看懂真实产品。**

@@ -14,6 +14,10 @@ Use the [evidence-first product video guide](./PRODUCT-PROMO.md) when making a l
 
 The example intentionally fails readiness until real assets, measured narration, and public demo-data confirmation are supplied. Audit returns exit code 2 when blocked.
 
+## Cinematic hybrid production (V0.5)
+
+[Match-cut and hybrid film workflow](./CINEMATIC-WORKFLOW.md) + [editable manifest](./examples/cinematic-manifest.json), inspired by zahT3/china. Includes configurable anchor and match-cut evidence, periodic cadence screening, source/rights and worst-case quote checks. The planner does not render or spend money.
+
 ## Fast start
 
 From the repository root (Python 3.9+, standard library only):

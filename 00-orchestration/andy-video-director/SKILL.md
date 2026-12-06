@@ -55,6 +55,10 @@ If the request is a real App, website, SaaS or GitHub product promo, read [PRODU
 
 The promo audit checks relative asset existence, source manifest, timeline, device-id continuity, measured voice duration when supplied, public-demo-data flag, and claim evidence references. It cannot visually certify authenticity or aesthetics. Optional generative real-world clips must never masquerade as the product UI.
 
+## New: cinematic hybrid production (V0.5)
+
+For a cinematic brand film, match-cut montage, visual motif or hybrid production request, read [CINEMATIC-WORKFLOW.md](./CINEMATIC-WORKFLOW.md). The router adds reference measurement, cheap candidate selection, per-shot technique and spending approval, plus cinematic-audit; existing product-evidence gates remain mandatory. Use original or authorized assets, measure cut continuity and cadence from actual frames, repair and remeasure, then obtain human full playback approval. The manifest helper checks records only; it never renders, authorizes payment or claims verified virality. Source: zahT3/china (reviewed revision and mixed licenses documented in the guide).
+
 ## BB-Video: full engine, not just prompts
 
 BB-Video contains: a shared deterministic time-based renderer, explainer + promo workflows, code-based music and SFX, narration and word timeline, Chrome render plus ffmpeg, review tools, and 30 visual style starter projects. Integrate the **entire** upstream skills/bb-video directory, preserving relative paths, licensing and attribution.

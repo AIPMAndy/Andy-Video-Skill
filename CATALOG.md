@@ -9,6 +9,8 @@
 |---|-------|-----------|--------|--------|
 | 13 | [andy-video-director](./00-orchestration/andy-video-director/) | Python stdlib / Agent Skill / multi-engine router | v0.2.0 | [SKILL.md](./00-orchestration/andy-video-director/SKILL.md) |
 
+Director V0.5 adds a [cinematic hybrid workflow](./00-orchestration/andy-video-director/CINEMATIC-WORKFLOW.md) and executable manifest audit. This is not a separate installed Skill or engine.
+
 Upstream Agent Skill packs installable on demand: full BB-Video with 30 styles; MoneyPrinterTurbo; and Remotion Agent Skills. Heavy model engines remain external targets requiring setup.
 
 

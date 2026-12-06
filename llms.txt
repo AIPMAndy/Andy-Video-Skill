@@ -18,6 +18,7 @@ A curated catalog of 13 Skills for Claude Code that turn your AI agent into a vi
 
 - Why this exists
 - 6 categories · 13 Skills · 1 install
+- New: cinematic hybrid production (V0.5): https://github.com/AIPMAndy/Andy-Video-Skill/blob/main/00-orchestration/andy-video-director/CINEMATIC-WORKFLOW.md
 - New: evidence-first product launch videos (V0.4)
 - Quick Start (3 minutes)
 - Killer Feature — real output, real production
