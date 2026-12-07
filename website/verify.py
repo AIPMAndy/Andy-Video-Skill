@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify generated pages and optionally compare the anonymous public bytes with them."""
+"""Verify generated pages and optionally compare the anonymous public responses."""
 
 import argparse
 import hashlib
@@ -126,6 +126,27 @@ def local_checks():
     return origin, sorted(routes)
 
 
+def sites_edge_only(origin, expected, body):
+    """Match the Sites CDN's trailing detection script without ignoring page changes."""
+    if not urlsplit(origin).hostname.endswith(".chatgpt.site"):
+        return False
+    ending = b"</body>\n</html>\n"
+    if not expected.endswith(ending) or not body.endswith(ending):
+        return False
+    offset = len(expected) - len(ending)
+    if body[:offset] != expected[:offset]:
+        return False
+    script = body[offset:-len(ending)]
+    return (
+        0 < len(script) <= 4096
+        and script.startswith(b"<script>(function(){")
+        and script.endswith(b"})();</script>")
+        and b"<" not in script[len(b"<script>"):-len(b"</script>")]
+        and b"window.__CF$cv$params=" in script
+        and b"/cdn-cgi/challenge-platform/scripts/jsd/main.js" in script
+    )
+
+
 def public_check(origin, path):
     location = origin + path
     result = subprocess.run(
@@ -142,8 +163,14 @@ def public_check(origin, path):
         require(content_type.startswith("text/plain"), f"{path}: wrong content type {content_type}")
     if path == "/sitemap.xml":
         require("xml" in content_type, f"{path}: wrong content type {content_type}")
-    require(body == expected, f"{path}: distinct bytes ({len(body)} public vs {len(expected)} local)")
-    return f"200 {len(body):>7} B {hashlib.sha256(body).hexdigest()[:16]} {path}"
+    if path.endswith("/"):
+        require(content_type.startswith("text/html"), f"{path}: wrong content type {content_type}")
+    difference = ""
+    if body != expected:
+        require(path.endswith("/") and sites_edge_only(origin, expected, body),
+                f"{path}: distinct bytes ({len(body)} public vs {len(expected)} local)")
+        difference = f" (+{len(body) - len(expected)} B Sites CDN script)"
+    return f"200 {len(body):>7} B {hashlib.sha256(body).hexdigest()[:16]} {path}{difference}"
 
 
 def main():
@@ -164,7 +191,7 @@ def main():
                     print(f"FAIL {path}: {error}")
         if results:
             raise SystemExit(f"{len(results)} public checks failed")
-        print(f"Public PASS: {len(paths)} exact-byte responses")
+        print(f"Public PASS: {len(paths)} HTTP and author-byte checks")
 
 
 if __name__ == "__main__":
