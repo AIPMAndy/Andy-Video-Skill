@@ -6,7 +6,7 @@
 
 A curated catalog of 13 Skills for Claude Code that turn your AI agent into a video production studio — 3Blue1Brown animations, viral shorts, React-to-MP4, paper-collage explainers, and more.
 
-[Live Showcase](https://AIPMAndy.github.io/Andy-Video-Skill/) · [Quick Start](#-quick-start-3-minutes) · [中文文档](./README.zh-CN.md)
+[官网·案例·服务](https://andy-video-skill.andyaipm.chatgpt.site/) · [Live Showcase](https://AIPMAndy.github.io/Andy-Video-Skill/) · [Quick Start](#-quick-start-3-minutes) · [中文文档](./README.zh-CN.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/AIPMAndy/Andy-Video-SKill.svg)](https://github.com/AIPMAndy/Andy-Video-SKill/stargazers)

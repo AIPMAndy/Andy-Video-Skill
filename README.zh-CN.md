@@ -6,7 +6,7 @@
 
 为 Claude Code 精选的 13 个视频 Skill —— 把你的 AI Agent 变成视频工作室：3Blue1Brown 风格动画、爆款短视频、React → MP4、纸质拼贴解说视频……
 
-[在线 Showcase](https://aipmandy.github.io/Andy-Video-Skill/) · [快速开始](#-3-分钟上手) · [English](./README.md)
+[官网·案例·服务](https://andy-video-skill.andyaipm.chatgpt.site/) · [在线 Showcase](https://aipmandy.github.io/Andy-Video-Skill/) · [快速开始](#-3-分钟上手) · [English](./README.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/AIPMAndy/Andy-Video-SKill.svg)](https://github.com/AIPMAndy/Andy-Video-SKill/stargazers)
