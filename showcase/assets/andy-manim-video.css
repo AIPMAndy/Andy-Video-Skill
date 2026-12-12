@@ -1,0 +1,258 @@
+.mast {
+  border-bottom: 1px solid var(--line);
+}
+.instructions {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 6%;
+  padding: 68px 0;
+  border-top: 1px solid var(--line);
+}
+.instructions h2 {
+  font-size: clamp(28px, 3.2vw, 46px);
+  letter-spacing: -0.035em;
+}
+.instructions p {
+  margin-top: 18px;
+}
+.line,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+}
+.links {
+  justify-content: flex-start;
+  margin-top: 22px;
+}
+.links a,
+.snippet button {
+  color: var(--accent);
+  font-size: 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.snippet {
+  padding: 8px 20px 18px;
+  border-radius: 14px;
+  background: var(--code);
+  border: 1px solid var(--line);
+}
+.snippet + .snippet {
+  margin-top: 14px;
+}
+.snippet b {
+  font: 13px var(--mono);
+}
+.snippet pre {
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+input[type='range'] {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  display: block;
+  accent-color: var(--accent);
+  cursor: ew-resize;
+}
+input[type='range']:focus-visible {
+  outline-offset: -2px;
+  border-radius: 9px;
+}
+.pill {
+  padding: 12px 20px;
+  min-height: 46px;
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pill:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (max-width: 800px) {
+  .instructions {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 44px 0;
+  }
+  .snippet {
+    padding-inline: 14px;
+  }
+}
+:root {
+  --paper: #fcfaf4;
+  --ink: #182643;
+  --muted: #45516b;
+  --accent: #1f4abc;
+  --line: #cbd2e0;
+  --code: #f2f5fa;
+}
+small,
+.plot > .line:first-child {
+  font: 13px var(--mono);
+  letter-spacing: 0.025em;
+  color: var(--accent);
+}
+.ma-intro,
+.lesson,
+.walk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 5%;
+}
+.ma-intro {
+  padding: 62px 0 36px;
+}
+h1,
+h2 {
+  font: 500 clamp(50px, 5.8vw, 84px)/1.12 var(--serif);
+  letter-spacing: -0.055em;
+}
+h1 {
+  margin-top: 10px;
+  font-style: italic;
+}
+.ma-intro .links {
+  margin: 5px 0 0;
+}
+.lesson {
+  background: #eef4ff;
+  border: 1px solid #c4d3f5;
+  border-radius: 16px;
+  padding: 35px;
+  gap: 4%;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+}
+.plot { container-type: inline-size; }
+@container (max-width: 440px) {
+  .plot svg text { font-size: 30px; }
+  .plot .ticks { transform: translateY(310px); }
+}
+@container (min-width: 441px) and (max-width: 560px) {
+  .plot svg text { font-size: 20px; }
+}
+.plot svg {
+  margin: 18px 0;
+  width: 100%;
+  display: block;
+}
+.plot .line:last-child {
+  flex-wrap: nowrap;
+  gap: 14px;
+}
+#play {
+  min-width: 88px;
+}
+#angleValue {
+  min-width: 46px;
+  text-align: right;
+  font: 16px var(--mono);
+}
+.explain h2 {
+  font-size: clamp(33px, 3.6vw, 56px);
+  margin: 18px 0;
+  font-variant-numeric: tabular-nums;
+}
+.explain output {
+  color: #b13913;
+}
+.angles {
+  display: flex;
+  gap: 6px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.angles button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 7px;
+  border-radius: 5px;
+  color: var(--accent);
+  border: 1px solid #bbcae9;
+}
+.angles button:hover,
+.angles button[aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+}
+.walk {
+  padding: 55px 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+.walk h2,
+.instructions h2 {
+  font-size: 34px;
+  margin-bottom: 16px;
+}
+.walk > div pre {
+  margin-top: 16px;
+  color: var(--accent);
+}
+.walk .snippet {
+  padding: 18px;
+}
+.walk summary {
+  min-height: 44px;
+  padding-block: 8px;
+}
+@media (max-width: 920px) {
+  .ma-intro,
+  .lesson,
+  .walk {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .ma-intro {
+    padding: 34px 0 16px;
+  }
+  .lesson {
+    padding: 16px;
+  }
+  .plot .line:last-child {
+    gap: 8px;
+  }
+  #play {
+    padding: 8px;
+    min-width: 64px;
+  }
+  .angles {
+    gap: 4px;
+  }
+  h1 {
+    font-size: clamp(34px, 9.5vw, 60px);
+  }
+  .ma-intro p,
+  .lesson p {
+    font-size: 15px;
+  }
+  .explain h2 {
+    margin: 8px 0;
+  }
+  .explain small {
+    font-size: 12px;
+  }
+  .walk {
+    padding: 32px 0;
+  }
+  .plot > .line:first-child {
+    column-gap: 5px;
+    letter-spacing: 0;
+    font-size: 12px;
+  }
+  .plot svg {
+    margin: 12px 0;
+  }
+  .angles button {
+    font-size: 14px;
+  }
+}

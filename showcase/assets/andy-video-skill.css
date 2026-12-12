@@ -1,0 +1,230 @@
+:root {
+  --paper: #121413;
+  --ink: #f8f9f5;
+  --muted: #b1b7af;
+  --accent: #def975;
+  --line: #363a36;
+}
+.mast {
+  border-bottom: 1px solid var(--line);
+}
+.catalog-intro,
+.tools,
+.filters,
+.tools label,
+.total,
+.meta,
+.card h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.catalog-intro {
+  padding: 62px 0 52px;
+  align-items: flex-end;
+}
+.stamp,
+.meta,
+.total {
+  font: 12px/1.55 var(--mono);
+  color: var(--muted);
+}
+.stamp {
+  color: var(--accent);
+  letter-spacing: 0.09em;
+}
+h1 {
+  font-size: clamp(46px, 5.6vw, 80px);
+  letter-spacing: -0.055em;
+  margin: 14px 0;
+}
+.director {
+  min-height: 44px;
+  border-left: 2px solid var(--accent);
+  padding: 0 0 0 16px;
+  flex-shrink: 0;
+}
+.director > span {
+  color: var(--muted);
+  font-size: 14px;
+  display: block;
+}
+.director strong {
+  font-size: 18px;
+}
+.filters {
+  justify-content: flex-start;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.filters button,
+.tools label {
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  padding: 0 15px;
+  color: #d9ddd8;
+  font-size: 14px;
+  min-height: 44px;
+}
+.filters button[aria-pressed='true'] {
+  background: var(--accent);
+  color: #151811;
+  font-weight: 650;
+}
+.filters button:hover,
+.tools label:focus-within {
+  border-color: var(--accent);
+}
+.tools label {
+  gap: 8px;
+  justify-content: start;
+}
+.tools input {
+  background: none;
+  border: none;
+  outline: none;
+  padding: 6px 0;
+  width: 175px;
+}
+.tools input::placeholder {
+  color: #abb1a9;
+}
+.total {
+  min-height: 44px;
+  margin: 7px 0 8px;
+}
+#empty {
+  border-block: 1px solid var(--line);
+  padding: 26px 4px;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+#clear {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--accent);
+  font: 14px var(--sans);
+}
+#skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 22px;
+}
+.card svg {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+  transition: transform 0.25s;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover svg { transform: translateY(-5px); }
+}
+.card:focus-visible { border-radius: 10px; outline-offset: 5px; }
+.meta {
+  margin: 16px 0 10px;
+  font-size: 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.meta > span:first-child {
+  color: var(--accent);
+}
+.card h2 {
+  font-size: 23px;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+.card i {
+  font: 22px var(--sans);
+}
+.card p,
+.footnote {
+  font-size: 15px;
+}
+.footnote {
+  margin: 76px 0 46px;
+  border-top: 1px solid var(--line);
+  padding-top: 38px;
+  display: grid;
+  grid-template-columns: 1fr 3fr 1fr;
+  gap: 24px;
+}
+.footnote a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+}
+@media (max-width: 1030px) {
+  .tools {
+    align-items: start;
+    flex-direction: column-reverse;
+  }
+  .tools label,
+  .tools input {
+    width: 100%;
+  }
+  #skill-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filters button {
+    padding: 0 10px;
+  }
+  .footnote {
+    grid-template-columns: 1fr;
+  }
+  .catalog-intro {
+    padding: 34px 0 26px;
+  }
+}
+@media (max-width: 710px) {
+  .catalog-intro {
+    display: block;
+  }
+  .director {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 16px;
+  }
+  .director strong,
+  .director > span {
+    font-size: 14px;
+  }
+  h1 {
+    font-size: clamp(33px, 10vw, 52px);
+  }
+  .filters button {
+    font-size: 13px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .tools input {
+    font-size: 16px;
+  }
+  #skill-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .catalog-intro p {
+    font-size: 15px;
+  }
+  .meta {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 362px) {
+  .filters:lang(en) { gap: 6px; }
+  .filters:lang(en) button { padding-inline: 6px; }
+}
+@media (max-width: 440px) {
+  .director {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .director strong {
+    white-space: nowrap;
+  }
+}

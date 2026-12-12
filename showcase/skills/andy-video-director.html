@@ -4,7 +4,13 @@
 <title>Andy Video Director · Andy-Video-Skill</title>
   <meta name="description" content="Route video requests across local skills and external engines, check dependencies, and hand off the selected workflow for rendering.">
 <link rel="stylesheet" href="../assets/css/styles.css">
-<style>.detail{max-width:840px;margin:3rem auto;padding:0 2rem}pre{background:var(--bg-card);padding:1rem;border-radius:8px;overflow-x:auto;white-space:pre-wrap}a{color:var(--accent)}p{margin:1rem 0}h2{margin-top:2rem}</style></head>
+<style>.detail{max-width:840px;margin:3rem auto;padding:0 2rem}pre{background:var(--bg-card);padding:1rem;border-radius:8px;overflow-x:auto;white-space:pre-wrap}a{color:var(--accent)}p{margin:1rem 0}h2{margin-top:2rem}
+    h1 { overflow-wrap: anywhere; }
+    .author { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: center; font-size: .95rem; margin-top: 2rem; }
+    .author b { user-select: all; }
+    .author a, .author button { display: inline-flex; align-items: center; color: var(--accent); min-height: 44px; }
+    .author button { background: none; border: none; text-decoration: underline; cursor: pointer; font: inherit; }
+  </style></head>
 <body><div class="detail">
 <a href="../">← Back to showcase</a>
 <h1>andy-video-director</h1><p>00 · Unified video orchestration</p>
@@ -20,4 +26,13 @@ python3 00-orchestration/andy-video-director/director.py doctor</code></pre>
 <p>Maintains original upstream MIT copyright © 2026 Dylan Deng. Third-party code is not executed by planning or bootstrapping; rendering requires real dependencies and the Agent to run the selected workflow.</p>
 <h2>Read more</h2>
 <p><a href="https://github.com/AIPMAndy/Andy-Video-Skill/tree/main/00-orchestration/andy-video-director">Skill source, registry and actual execution contract</a></p>
-</div></body></html>
+    <footer class="author">
+      <span>WeChat <b>AIPMAndy</b> <button type="button" aria-live="polite">Copy</button></span>
+      <a href="https://x.com/AIPMAndy">X @AIPMAndy</a>
+      <a href="https://metaver.vip/">Personal site</a>
+      <a href="https://www.a6no1.cn/">Company site</a>
+      <a href="https://github.com/AIPMAndy/Andy-Video-Skill">GitHub</a>
+    </footer>
+  </div>
+  <script src="../assets/author.js"></script>
+</body></html>

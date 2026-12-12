@@ -1,0 +1,248 @@
+.mast {
+  border-bottom: 1px solid var(--line);
+}
+.instructions {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 6%;
+  padding: 68px 0;
+  border-top: 1px solid var(--line);
+}
+.instructions h2 {
+  font-size: clamp(28px, 3.2vw, 46px);
+  letter-spacing: -0.035em;
+}
+.instructions p {
+  margin-top: 18px;
+}
+.line,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+}
+.links {
+  justify-content: flex-start;
+  margin-top: 22px;
+}
+.links a,
+.snippet button {
+  color: var(--accent);
+  font-size: 14px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.snippet {
+  padding: 8px 20px 18px;
+  border-radius: 14px;
+  background: var(--code);
+  border: 1px solid var(--line);
+}
+.snippet + .snippet {
+  margin-top: 14px;
+}
+.snippet b {
+  font: 13px var(--mono);
+}
+.snippet pre {
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+input[type='range'] {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  display: block;
+  accent-color: var(--accent);
+  cursor: ew-resize;
+}
+input[type='range']:focus-visible {
+  outline-offset: -2px;
+  border-radius: 9px;
+}
+.pill {
+  padding: 12px 20px;
+  min-height: 46px;
+  background: var(--accent);
+  color: var(--paper);
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pill:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (max-width: 800px) {
+  .instructions {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 44px 0;
+  }
+  .snippet {
+    padding-inline: 14px;
+  }
+}
+:root {
+  --paper: #131217;
+  --ink: #faf8ff;
+  --accent: #dbcbff;
+  --line: #38353e;
+  --muted: #c1bdca;
+  --code: #1d1b23;
+}
+body {
+  background: radial-gradient(ellipse at 68% 31%, #322945, transparent 33%), var(--paper);
+}
+.lab {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  grid-template-areas: 'title art' 'controls art';
+  align-items: center;
+  column-gap: 5%;
+  padding: 60px 0 70px;
+}
+.title {
+  grid-area: title;
+}
+small {
+  font: 12px var(--mono);
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.title h1 {
+  font-size: clamp(52px, 6vw, 88px);
+  font-weight: 500;
+  letter-spacing: -0.08em;
+  margin: 14px 0;
+}
+.title h1 em {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--accent);
+}
+.title p {
+  max-width: 405px;
+}
+.title .pill {
+  color: var(--paper);
+  padding-block: 9px;
+}
+figure {
+  grid-area: art;
+  min-width: 0;
+}
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 30px 44px #0006);
+}
+figcaption {
+  margin-top: 15px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+figcaption button {
+  display: inline-flex;
+  min-width: 64px;
+  gap: 7px;
+  justify-content: flex-end;
+  align-items: center;
+  font-size: 14px;
+}
+#play[aria-pressed="true"] .play-icon, #play[aria-pressed="false"] .pause-icon { display: none; }
+figcaption button,
+summary {
+  padding: 12px 0;
+  color: var(--ink);
+}
+.controls {
+  grid-area: controls;
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 22px;
+  align-items: start;
+}
+.controls label:first-of-type,
+.controls details,
+.presets {
+  grid-column: 1/-1;
+}
+.presets {
+  justify-content: start;
+  gap: 10px;
+}
+.presets button {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.presets button[aria-pressed='true'] {
+  color: var(--accent);
+  background: #312a42;
+  border-color: #ac91e1;
+}
+label,
+summary {
+  font-size: 14px;
+}
+label output {
+  font-family: var(--mono);
+  color: var(--accent);
+}
+.controls > .pill {
+  grid-column: 1/-1;
+  justify-self: start;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: var(--code);
+}
+.controls > .pill:hover {
+  border-color: var(--accent);
+}
+@media (max-width: 820px) {
+  .lab {
+    grid-template-areas: 'title' 'art' 'controls';
+    grid-template-columns: 1fr;
+    padding: 32px 0;
+  }
+  .title h1 {
+    font-size: clamp(46px, 11vw, 78px);
+  }
+  .title .links {
+    margin-top: 10px;
+  }
+  figure {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+  }
+  .controls {
+    margin-top: 15px;
+  }
+  figcaption {
+    margin: 0;
+  }
+  .presets button {
+    padding-inline: 11px;
+  }
+  .title p {
+    font-size: 15px;
+  }
+  .controls > .pill {
+    width: 100%;
+  }
+}
